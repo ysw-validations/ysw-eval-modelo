@@ -8,15 +8,18 @@ Qué hace, en orden:
    cae a la build CPU normal de PyPI) y huggingface_hub.
 2. Descarga el GGUF fusionado (Qwen2.5-7B + LoRA ya mezclados) desde el repo
    privado de Hugging Face `yanetsl/qwen2.5-psicologia-ggufv2`.
-3. Corre el modelo (Capa 1) sobre cada sesión de los 10 casos simulados
-   (embebidos más abajo, uno por caso en `CASOS`), con el MISMO system
-   prompt usado en el entrenamiento real (ver `backend/training/lora_cie11/
-   indicadores_lora_cie11.py`, constante `INSTRUCCION_SISTEMA`).
-4. Resuelve el término CIE-11 que devuelve el modelo contra la tabla local
+3. Descarga los casos directamente desde `casos/*.md` en este mismo repo de
+   GitHub (público, sin token) y extrae de cada uno el texto de las
+   sesiones — así, añadir un caso 11 es solo subir el `.md` al repo y volver
+   a correr el script, sin tocar ni una línea de código aquí.
+4. Corre el modelo (Capa 1) sobre cada sesión de cada caso, con el MISMO
+   system prompt usado en el entrenamiento real (ver `backend/training/
+   lora_cie11/indicadores_lora_cie11.py`, constante `INSTRUCCION_SISTEMA`).
+5. Resuelve el término CIE-11 que devuelve el modelo contra la tabla local
    (Capa 2 — copia fiel de `backend/training/lora_cie11/cie11_mapper.py` +
-   `cie11_tabla_local.json`, embebida aquí para que el script sea autónomo
+   `cie11_tabla_local.json`, embebida aquí para que esta parte sea autónoma
    y no dependa de subir ficheros sueltos a Kaggle).
-5. Guarda un JSON por caso en `resultados/caso-XX.json`, con la salida cruda
+6. Guarda un JSON por caso en `resultados/caso-XX.json`, con la salida cruda
    de cada sesión — esto es lo que luego alimenta el sitio de validación.
 
 Decisión de diseño (no la que describió el usuario originalmente, que pedía
@@ -38,11 +41,17 @@ import sys
 import urllib.parse
 from pathlib import Path
 
+import requests
+
 # ---------------------------------------------------------------------------
-# 0. Qué casos correr (por defecto, los 10) — editar para probar solo alguno
+# 0. Qué casos correr (por defecto, todos los que haya en casos/ del repo)
+#    — editar para probar solo alguno, ej.: ["caso-01-ansiedad-social"]
 # ---------------------------------------------------------------------------
 
-CASOS_A_EJECUTAR = None  # None = todos. O ej.: ["caso-01", "caso-08"]
+CASOS_A_EJECUTAR = None  # None = todos
+
+GITHUB_REPO = "ysw-validations/ysw-eval-modelo"
+GITHUB_BRANCH = "main"
 
 # ---------------------------------------------------------------------------
 # 1. Instalación (subprocess, no "!pip", para poder correr también headless)
@@ -201,53 +210,52 @@ def resolver_cie11(termino: str) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# 6. Los 10 casos simulados — sesiones embebidas (copiadas de casos/*.md en
-#    este mismo repo). Solo el texto de la sesión, sin la historia clínica
-#    ni los indicadores embebidos (eso es solo para quien revise después).
+# 6. Descargar y parsear los casos desde casos/*.md en GitHub (repo público,
+#    sin token). Añadir un caso nuevo = subir el .md con el mismo formato a
+#    casos/ y volver a correr esta celda — no hace falta tocar este script.
 # ---------------------------------------------------------------------------
 
-CASOS = {
-    "caso-01-ansiedad-social": [
-        "Desde hace meses me cuesta mucho hablar en las reuniones del trabajo. Antes de entrar ya noto que el corazón me va muy rápido, se me tensan los hombros y el cuello. Sé que es irracional, pero todo el rato pienso que todos están analizando cada palabra que digo, que van a notar que tiemblo o que me quedo en blanco. La semana pasada inventé una excusa para no presentar yo la propuesta y que la presentara un compañero. Cada vez evito más cosas: ya no voy a comer con el equipo, prefiero comer solo en mi mesa.",
-        "Ha habido una reunión con un cliente importante y me ha costado muchísimo ir. Antes de entrar me temblaban las manos y tenía el pecho muy apretado. Dentro, en cuanto noté que alguien me miraba más de dos segundos, se me fue la cabeza pensando que iba a quedar como un inútil delante de todos. Al final apenas hablé, dejé que llevara la voz cantante mi compañero. Al salir me sentí fatal, como si hubiera confirmado que no valgo para esto. Sigo evitando comer con el equipo, y esta semana además evité ir al cumpleaños de una compañera por miedo a tener que hablar con gente nueva.",
-    ],
-    "caso-02-episodio-depresivo": [
-        "Llevo como dos meses que no disfruto de nada. Antes me gustaba salir a correr, ver a mis amigos, y ahora todo me da pereza, no le veo sentido. Duermo mal, me despierto a las 4 de la madrugada y ya no me vuelvo a dormir. He perdido el apetito, he bajado como tres kilos sin buscarlo. Cuesta muchísimo concentrarme en el trabajo, se me olvidan cosas que antes hacía sin pensar. Siento que es culpa mía, que no estoy sabiendo salir de esto y que estoy fallando a mi familia.",
-        "Esta semana ha sido peor. Me cuesta hasta levantarme de la cama, me muevo como a cámara lenta todo el día. Sigo sin dormir bien y sin ganas de comer. Hay días en que pienso que si desapareciera, todo sería más fácil para los demás, que no sería tan grave que yo no estuviera. No es que tenga un plan ni que vaya a hacer nada, pero esos pensamientos me vienen más de lo que me gustaría. Siento que no hay salida a esto, que nunca voy a volver a sentirme como antes.",
-    ],
-    "caso-03-trastorno-panico": [
-        "Hace un mes, de repente en el centro comercial, el corazón se me puso a mil, no podía respirar bien, me temblaban las piernas y pensé que me iba a morir ahí mismo. Duró unos diez minutos pero se me hicieron eternos. Desde entonces me ha pasado dos veces más, una incluso en casa viendo la tele, sin motivo. Ahora evito ir a sitios con mucha gente por miedo a que me vuelva a dar ahí y no pueda salir rápido.",
-        "Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y últimamente noto mucha tensión en el pecho y en los hombros incluso cuando no me está dando un ataque, como si el cuerpo estuviera siempre en alerta. He dejado de coger el metro porque me da demasiado miedo que me pase ahí encerrado. Hoy casi no vengo a la cita porque tuve que atravesar una zona con mucha gente para llegar.",
-    ],
-    "caso-04-ansiedad-generalizada": [
-        "Me preocupo por todo, todo el rato. Si mi pareja no contesta un mensaje en diez minutos, ya estoy pensando que le ha pasado algo grave. En el trabajo reviso el mismo email cinco veces antes de enviarlo porque pienso que si no es perfecto, pasará algo malo. Vivo con los hombros y la mandíbula tensos todo el día, y últimamente estoy más irritable de lo normal, salto a la primera con mi pareja por tonterías.",
-        "Sigo igual o peor. Antes de tomar cualquier decisión, aunque sea pequeña, necesito que alguien me diga que estoy haciendo lo correcto, no me fío de mi propio criterio. Esta semana no pude decidir ni qué regalo comprarle a mi madre, le pregunté a tres personas distintas. La tensión en el cuerpo no se me va ni cuando intento relajarme viendo una serie, siempre hay algo dando vueltas en la cabeza.",
-    ],
-    "caso-05-tept": [
-        "Desde el accidente me vienen imágenes del momento del golpe sin avisar, de repente estoy otra vez ahí, viendo el coche venir hacia mí. Me pasa sobre todo si oigo un frenazo o un claxon fuerte en la calle. He dejado de conducir del todo, incluso me cuesta ser pasajero, voy todo el rato mirando la carretera por si pasa algo. Estoy todo el día en alerta, cada ruido fuerte me sobresalta muchísimo.",
-        "Las imágenes del accidente siguen viniendo, aunque algo menos que al principio. Lo que no se me va es esa sensación de estar siempre vigilando el peligro, no consigo relajarme ni en casa. Por otro lado, noto que estoy más distante con la gente, como si no pudiera conectar con las emociones igual que antes — mi pareja me dice que me ve \"apagado\". También me cuesta no sentirme avergonzado, como si lo que me pasó fuera de alguna forma culpa mía por no haber reaccionado mejor en ese momento.",
-    ],
-    "caso-06-tept-complejo": [
-        "Me cuesta mucho confiar en la gente, siempre espero que en algún momento me hagan daño o me abandonen, así que prefiero no acercarme demasiado a nadie. Con mi familia directamente evito el contacto, no les pido ayuda ni aunque la necesite, prefiero apañármelas sola. A veces me noto como vacía por dentro, como si no sintiera nada, ni lo bueno ni lo malo. Esta semana, en un momento de mucha angustia, me hice un corte superficial en el brazo — no fue porque quisiera morirme, fue más para sentir algo, para que el dolor de dentro saliera de alguna forma.",
-        "Sigo sin poder fiarme de nadie, hasta aquí en terapia me cuesta. Noto que estoy todo el rato pendiente de si la gente que me importa va a hacer algo para hacerme daño, como si tuviera que estar vigilando siempre. Volví a autolesionarme una vez esta semana, otra vez un corte pequeño, cuando no aguantaba la sensación de vacío. Después me sentí muy avergonzada de haberlo hecho otra vez.",
-    ],
-    "caso-07-toc": [
-        "No puedo dejar de pensar que me he contaminado con algo, me doy cuenta de que es absurdo pero no consigo parar de darle vueltas. Me lavo las manos muchas más veces de las necesarias, y antes de salir de casa compruebo varias veces que he cerrado el gas y la puerta, aunque ya sepa que sí. Todo el cuerpo se me pone en tensión cuando no puedo hacer la comprobación en ese momento, como si algo malo fuera a pasar seguro.",
-        "Las comprobaciones siguen ahí, algunos días mejor, otros peor. Me paso mucho rato dándole vueltas a si he hecho bien algo o no, repitiendo la misma escena en la cabeza una y otra vez. He empezado a evitar tocar pomos de puertas en sitios públicos, llevo gel todo el día encima. Es agotador vivir así, pero no sé cómo frenarlo.",
-    ],
-    "caso-08-bipolar": [
-        "Llevo una semana durmiendo muy poco y no me hace falta más, tengo energía de sobra. Se me ocurren mil ideas a la vez para proyectos nuevos, voy saltando de una cosa a otra sin parar. Estoy hablando muchísimo más de lo normal, mi pareja me dice que no la dejo meter baza. Me siento capaz de todo ahora mismo, como si nada pudiera salir mal.",
-        "Todo lo de hace unas semanas se ha venido abajo. Ahora no tengo energía para nada, me cuesta hasta levantarme. Pasé de sentir que podía con todo a sentir que no valgo para nada, es como vivir con dos personas distintas. Tengo el ánimo completamente cambiante, de un momento a otro paso de estar tranquilo a sentirme desbordado sin motivo claro.",
-    ],
-    "caso-09-trastorno-personalidad": [
-        "Mis relaciones siempre acaban igual: al principio idealizo completamente a la persona, y en cuanto hace algo que no me gusta paso a verla como alguien horrible, sin término medio. Con mi mejor amiga he pasado por eso varias veces este mes. Por dentro muchas veces siento un vacío que no sé ni cómo explicar, como si no supiera quién soy realmente según con quién esté. Mi humor puede cambiar varias veces en una misma tarde sin que pase nada que lo explique del todo.",
-        "Esta semana tuve otra vez un conflicto fuerte con mi pareja, en un momento sentía que no podía vivir sin él y al rato siguiente estaba convencida de que no me quería nada. Sigo con esa sensación de vacío de fondo, casi constante. Me noto además muy dependiente, necesito que la gente me confirme todo el rato que me quiere o me hundo.",
-    ],
-    "caso-10-duelo-y-violencia-pareja": [
-        "Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz. Durante años él controlaba con quién hablaba, qué ropa me ponía, decidía casi todo por los dos. Hubo momentos de violencia directa que todavía me cuesta nombrar en voz alta. Ahora que no está, a veces lo echo de menos, lo cual me hace sentir fatal conmigo misma, como si eso significara que no fue tan grave. Sigo mirando por encima del hombro cuando salgo a la calle, con miedo de encontrármelo.",
-        "Sigo con esa sensación de miedo cuando estoy fuera, aunque algo menos que al principio. Me cuesta confiar en gente nueva, doy por hecho que en algún momento me van a intentar controlar igual. A veces me aíslo, prefiero quedarme en casa antes que arriesgarme a una relación nueva. Y sigo con ese vacío de echar de menos lo bueno que también hubo, mezclado con la rabia de todo lo malo — es un duelo muy raro de hacer.",
-    ],
-}
+SESION_HEADING_RE = re.compile(r"^##\s*Sesión\s+\d+.*$", re.MULTILINE)
+ANY_HEADING_RE = re.compile(r"^##\s", re.MULTILINE)
+
+
+def listar_archivos_casos() -> list[str]:
+    url = f"https://api.github.com/repos/{GITHUB_REPO}/contents/casos?ref={GITHUB_BRANCH}"
+    resp = requests.get(url, timeout=30)
+    resp.raise_for_status()
+    return [item["download_url"] for item in resp.json() if item["name"].endswith(".md")]
+
+
+def parsear_sesiones(markdown: str) -> list[str]:
+    """Extrae solo el cuerpo de cada sección '## Sesión N — ...', cortando en
+    el siguiente '##' (así nunca se cuela 'Historia clínica' ni 'Indicadores
+    embebidos a propósito' en el input que recibe el modelo)."""
+    sesiones = []
+    for match in SESION_HEADING_RE.finditer(markdown):
+        inicio = match.end()
+        resto = markdown[inicio:]
+        siguiente = ANY_HEADING_RE.search(resto)
+        cuerpo = resto[: siguiente.start()] if siguiente else resto
+        sesiones.append(cuerpo.strip())
+    return sesiones
+
+
+def descargar_casos() -> dict[str, list[str]]:
+    casos = {}
+    for download_url in listar_archivos_casos():
+        nombre_caso = Path(download_url).stem
+        markdown = requests.get(download_url, timeout=30).text
+        sesiones = parsear_sesiones(markdown)
+        if sesiones:
+            casos[nombre_caso] = sesiones
+        else:
+            print(f"  AVISO: no se encontraron sesiones en {nombre_caso}, se omite")
+    return casos
+
+
+print("--- Descargando y parseando los casos desde GitHub ---")
+CASOS = descargar_casos()
+print(f"  {len(CASOS)} casos encontrados: {', '.join(CASOS.keys())}")
 
 # ---------------------------------------------------------------------------
 # 7. Ejecutar

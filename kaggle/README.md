@@ -18,6 +18,10 @@
 
 - Primera ejecución: la descarga del modelo (~4.68 GB) puede tardar varios
   minutos según la conexión de Kaggle ese día.
+- Los casos se descargan directamente de `casos/*.md` en este repo (público,
+  sin token) — **si añades un caso 11, solo tienes que subir el `.md` con el
+  mismo formato (secciones `## Sesión N — ...`) y volver a ejecutar el
+  script, sin tocar ninguna línea de código.**
 - 10 casos × 2 sesiones = 20 llamadas al modelo. Con GPU debería ser cosa de
   minutos en total; en CPU, más lento pero viable para un lote de 20.
 - Si alguna sesión no devuelve JSON válido, el script lo marca con
