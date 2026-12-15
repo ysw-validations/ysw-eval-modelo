@@ -1,0 +1,57 @@
+{
+  "caso": "caso-02-episodio-depresivo",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Llevo como dos meses que no disfruto de nada. Antes me gustaba salir a\ncorrer, ver a mis amigos, y ahora todo me da pereza, no le veo sentido.\nDuermo mal, me despierto a las 4 de la madrugada y ya no me vuelvo a\ndormir. He perdido el apetito, he bajado como tres kilos sin buscarlo.\nCuesta muchísimo concentrarme en el trabajo, se me olvidan cosas que antes\nhacía sin pensar. Siento que es culpa mía, que no estoy sabiendo salir de\nesto y que estoy fallando a mi familia.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"anhedonia persistente\",\n      \"evidencia\": \"Llevo como dos meses que no disfruto de nada.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"pérdida marcada de interés\",\n      \"evidencia\": \"Llevo como dos meses que no disfruto de nada.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Episodio depresivo\",\n  \"indicator_key\": \"anhedonia\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "anhedonia persistente",
+            "evidencia": "Llevo como dos meses que no disfruto de nada.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "pérdida marcada de interés",
+            "evidencia": "Llevo como dos meses que no disfruto de nada.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Episodio depresivo",
+        "indicator_key": "anhedonia"
+      },
+      "capa2_cie11": {
+        "codigo": "6A70",
+        "titulo_oficial": "Episodio depresivo único",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1563811195"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Esta semana ha sido peor. Me cuesta hasta levantarme de la cama, me muevo\ncomo a cámara lenta todo el día. Sigo sin dormir bien y sin ganas de comer.\nHay días en que pienso que si desapareciera, todo sería más fácil para los\ndemás, que no sería tan grave que yo no estuviera. No es que tenga un plan\nni que vaya a hacer nada, pero esos pensamientos me vienen más de lo que\nme gustaría. Siento que no hay salida a esto, que nunca voy a volver a\nsentirme como antes.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"desesperanza severa\",\n      \"evidencia\": \"Siento que no hay salida a esto, que nunca voy a volver a sentirme como antes.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"pensamientos de ser una carga\",\n      \"evidencia\": \"Hay días en que pienso que si desapareciera, todo sería más fácil para los demás, que no sería tan grave que yo no estuviera.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Episodio depresivo\",\n  \"indicator_key\": \"hopelessness\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "desesperanza severa",
+            "evidencia": "Siento que no hay salida a esto, que nunca voy a volver a sentirme como antes.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "pensamientos de ser una carga",
+            "evidencia": "Hay días en que pienso que si desapareciera, todo sería más fácil para los demás, que no sería tan grave que yo no estuviera.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Episodio depresivo",
+        "indicator_key": "hopelessness"
+      },
+      "capa2_cie11": {
+        "codigo": "6A70",
+        "titulo_oficial": "Episodio depresivo único",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1563811195"
+      }
+    }
+  ]
+}

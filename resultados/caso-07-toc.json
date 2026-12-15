@@ -1,0 +1,57 @@
+{
+  "caso": "caso-07-toc",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"No puedo dejar de pensar que me he contaminado con algo, me doy cuenta de\nque es absurdo pero no consigo parar de darle vueltas. Me lavo las manos\nmuchas más veces de las necesarias, y antes de salir de casa compruebo\nvarias veces que he cerrado el gas y la puerta, aunque ya sepa que sí. Todo\nel cuerpo se me pone en tensión cuando no puedo hacer la comprobación en\nese momento, como si algo malo fuera a pasar seguro.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"contaminación severa\",\n      \"evidencia\": \"No puedo dejar de pensar que me he contaminado con algo, me doy cuenta de que es absurdo pero no consigo parar de darle vueltas.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"reacción de autocuidado excesiva\",\n      \"evidencia\": \"Me lavo las manos muchas más veces de las necesarias, y antes de salir de casa compruebo varias veces que he cerrado el gas y la puerta, aunque ya sepa que sí.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de ansiedad generalizada\",\n  \"indicator_key\": \"contaminacion\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "contaminación severa",
+            "evidencia": "No puedo dejar de pensar que me he contaminado con algo, me doy cuenta de que es absurdo pero no consigo parar de darle vueltas.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "reacción de autocuidado excesiva",
+            "evidencia": "Me lavo las manos muchas más veces de las necesarias, y antes de salir de casa compruebo varias veces que he cerrado el gas y la puerta, aunque ya sepa que sí.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de ansiedad generalizada",
+        "indicator_key": "contaminacion"
+      },
+      "capa2_cie11": {
+        "codigo": "6B00",
+        "titulo_oficial": "Trastorno de ansiedad generalizada",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1032338318"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Las comprobaciones siguen ahí, algunos días mejor, otros peor. Me paso\nmucho rato dándole vueltas a si he hecho bien algo o no, repitiendo la\nmisma escena en la cabeza una y otra vez. He empezado a evitar tocar\npomos de puertas en sitios públicos, llevo gel todo el día encima. Es\nagotador vivir así, pero no sé cómo frenarlo.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"comprobaciones repetitivas\",\n      \"evidencia\": \"Las comprobaciones siguen ahí, algunos días mejor, otros peor.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"repetición de recuerdos del evento\",\n      \"evidencia\": \"Me paso mucho rato dándole vueltas a si he hecho bien algo o no, repitiendo la misma escena en la cabeza una y otra vez.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático\",\n  \"indicator_key\": \"intrusion\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "comprobaciones repetitivas",
+            "evidencia": "Las comprobaciones siguen ahí, algunos días mejor, otros peor.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "repetición de recuerdos del evento",
+            "evidencia": "Me paso mucho rato dándole vueltas a si he hecho bien algo o no, repitiendo la misma escena en la cabeza una y otra vez.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático",
+        "indicator_key": "intrusion"
+      },
+      "capa2_cie11": {
+        "codigo": "6B40",
+        "titulo_oficial": "Trastorno de estrés postraumático",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#207068293"
+      }
+    }
+  ]
+}

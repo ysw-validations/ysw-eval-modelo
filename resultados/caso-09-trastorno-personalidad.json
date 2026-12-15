@@ -1,0 +1,60 @@
+{
+  "caso": "caso-09-trastorno-personalidad",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Mis relaciones siempre acaban igual: al principio idealizo completamente\na la persona, y en cuanto hace algo que no me gusta paso a verla como\nalguien horrible, sin término medio. Con mi mejor amiga he pasado por eso\nvarias veces este mes. Por dentro muchas veces siento un vacío que no sé\nni cómo explicar, como si no supiera quién soy realmente según con quién\nesté. Mi humor puede cambiar varias veces en una misma tarde sin que pase\nnada que lo explique del todo.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"polarización severa de la percepción de las personas\",\n      \"evidencia\": \"Mis relaciones siempre acaban igual: al principio idealizo completamente a la persona, y en cuanto hace algo que no me gusta paso a verla como alguien horrible, sin término medio.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"vacío emocional persistente\",\n      \"evidencia\": \"Con mi mejor amiga he pasado por eso varias veces este mes. Por dentro muchas veces siento un vacío que no sé ni cómo explicar, como si no supiera quién soy realmente según con quién esté.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"variabilidad anímica marcada\",\n      \"evidencia\": \"Mi humor puede cambiar varias veces en una misma tarde sin que pase nada que lo explique del todo.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de la personalidad\",\n  \"indicator_key\": \"polarizacion_percepcion\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "polarización severa de la percepción de las personas",
+            "evidencia": "Mis relaciones siempre acaban igual: al principio idealizo completamente a la persona, y en cuanto hace algo que no me gusta paso a verla como alguien horrible, sin término medio.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "vacío emocional persistente",
+            "evidencia": "Con mi mejor amiga he pasado por eso varias veces este mes. Por dentro muchas veces siento un vacío que no sé ni cómo explicar, como si no supiera quién soy realmente según con quién esté.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "variabilidad anímica marcada",
+            "evidencia": "Mi humor puede cambiar varias veces en una misma tarde sin que pase nada que lo explique del todo.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de la personalidad",
+        "indicator_key": "polarizacion_percepcion"
+      },
+      "capa2_cie11": {
+        "codigo": "6D10",
+        "titulo_oficial": "Trastorno de la personalidad"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Esta semana tuve otra vez un conflicto fuerte con mi pareja, en un momento\nsentía que no podía vivir sin él y al rato siguiente estaba convencida de\nque no me quería nada. Sigo con esa sensación de vacío de fondo, casi\nconstante. Me noto además muy dependiente, necesito que la gente me\nconfirme todo el rato que me quiere o me hundo.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"variabilidad anímica marcada\",\n      \"evidencia\": \"Esta semana tuve otra vez un conflicto fuerte con mi pareja, en un momento sentía que no podía vivir sin él y al rato siguiente estaba convencida de que no me quería nada.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"sensación de vacío persistente\",\n      \"evidencia\": \"Sigo con esa sensación de vacío de fondo, casi constante.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de la personalidad\",\n  \"indicator_key\": \"labilidad_emocional\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "variabilidad anímica marcada",
+            "evidencia": "Esta semana tuve otra vez un conflicto fuerte con mi pareja, en un momento sentía que no podía vivir sin él y al rato siguiente estaba convencida de que no me quería nada.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "sensación de vacío persistente",
+            "evidencia": "Sigo con esa sensación de vacío de fondo, casi constante.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de la personalidad",
+        "indicator_key": "labilidad_emocional"
+      },
+      "capa2_cie11": {
+        "codigo": "6D10",
+        "titulo_oficial": "Trastorno de la personalidad"
+      }
+    }
+  ]
+}

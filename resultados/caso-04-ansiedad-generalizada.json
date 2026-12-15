@@ -1,0 +1,57 @@
+{
+  "caso": "caso-04-ansiedad-generalizada",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Me preocupo por todo, todo el rato. Si mi pareja no contesta un mensaje en\ndiez minutos, ya estoy pensando que le ha pasado algo grave. En el trabajo\nreviso el mismo email cinco veces antes de enviarlo porque pienso que si no\nes perfecto, pasará algo malo. Vivo con los hombros y la mandíbula\ntensos todo el día, y últimamente estoy más irritable de lo normal,\nsalto a la primera con mi pareja por tonterías.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"preocupación excesiva y difusa\",\n      \"evidencia\": \"Me preocupo por todo, todo el rato.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"autocuidado difuso\",\n      \"evidencia\": \"Vivo con los hombros y la mandíbula tensos todo el día, y últimamente estoy más irritable de lo normal, salto a la primera con mi pareja por tonterías.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de ansiedad generalizada\",\n  \"indicator_key\": \"ansiedad_generalizada\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "preocupación excesiva y difusa",
+            "evidencia": "Me preocupo por todo, todo el rato.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "autocuidado difuso",
+            "evidencia": "Vivo con los hombros y la mandíbula tensos todo el día, y últimamente estoy más irritable de lo normal, salto a la primera con mi pareja por tonterías.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de ansiedad generalizada",
+        "indicator_key": "ansiedad_generalizada"
+      },
+      "capa2_cie11": {
+        "codigo": "6B00",
+        "titulo_oficial": "Trastorno de ansiedad generalizada",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1032338318"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Sigo igual o peor. Antes de tomar cualquier decisión, aunque sea pequeña,\nnecesito que alguien me diga que estoy haciendo lo correcto, no me fío de\nmi propio criterio. Esta semana no pude decidir ni qué regalo comprarle a\nmi madre, le pregunté a tres personas distintas. La tensión en el cuerpo no\nse me va ni cuando intento relajarme viendo una serie, siempre hay algo\ndando vueltas en la cabeza.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"indefensión severa ante decisiones\",\n      \"evidencia\": \"Antes de tomar cualquier decisión, aunque sea pequeña, necesito que alguien me diga que estoy haciendo lo correcto, no me fío de mi propio criterio.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"dependencia emocional marcada\",\n      \"evidencia\": \"Antes de tomar cualquier decisión, aunque sea pequeña, necesito que alguien me diga que estoy haciendo lo correcto, no me fío de mi propio criterio.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Episodio depresivo\",\n  \"indicator_key\": \"dependency\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "indefensión severa ante decisiones",
+            "evidencia": "Antes de tomar cualquier decisión, aunque sea pequeña, necesito que alguien me diga que estoy haciendo lo correcto, no me fío de mi propio criterio.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "dependencia emocional marcada",
+            "evidencia": "Antes de tomar cualquier decisión, aunque sea pequeña, necesito que alguien me diga que estoy haciendo lo correcto, no me fío de mi propio criterio.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Episodio depresivo",
+        "indicator_key": "dependency"
+      },
+      "capa2_cie11": {
+        "codigo": "6A70",
+        "titulo_oficial": "Episodio depresivo único",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1563811195"
+      }
+    }
+  ]
+}

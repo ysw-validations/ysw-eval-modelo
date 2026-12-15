@@ -1,0 +1,57 @@
+{
+  "caso": "caso-03-trastorno-panico",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Hace un mes, de repente en el centro comercial, el corazón se me puso a\nmil, no podía respirar bien, me temblaban las piernas y pensé que me iba a\nmorir ahí mismo. Duró unos diez minutos pero se me hicieron eternos. Desde\nentonces me ha pasado dos veces más, una incluso en casa viendo la tele, sin\nmotivo. Ahora evito ir a sitios con mucha gente por miedo a que me vuelva a\ndar ahí y no pueda salir rápido.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"episodio de pánico severo\",\n      \"evidencia\": \"Hace un mes, de repente en el centro comercial, el corazón se me puso a mil, no podía respirar bien, me temblaban las piernas y pensé que me iba a morir ahí mismo.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"temor a muerte súbita\",\n      \"evidencia\": \"Hace un mes, de repente en el centro comercial, el corazón se me puso a mil, no podía respirar bien, me temblaban las piernas y pensé que me iba a morir ahí mismo.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de pánico\",\n  \"indicator_key\": \"episodio_de_panic\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "episodio de pánico severo",
+            "evidencia": "Hace un mes, de repente en el centro comercial, el corazón se me puso a mil, no podía respirar bien, me temblaban las piernas y pensé que me iba a morir ahí mismo.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "temor a muerte súbita",
+            "evidencia": "Hace un mes, de repente en el centro comercial, el corazón se me puso a mil, no podía respirar bien, me temblaban las piernas y pensé que me iba a morir ahí mismo.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de pánico",
+        "indicator_key": "episodio_de_panic"
+      },
+      "capa2_cie11": {
+        "codigo": "6B01",
+        "titulo_oficial": "Trastorno de pánico",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1310156980"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y\núltimamente noto mucha tensión en el pecho y en los hombros incluso cuando\nno me está dando un ataque, como si el cuerpo estuviera siempre en alerta.\nHe dejado de coger el metro porque me da demasiado miedo que me pase ahí\nencerrado. Hoy casi no vengo a la cita porque tuve que atravesar una zona\ncon mucha gente para llegar.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"taquicardia recurrente\",\n      \"evidencia\": \"Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y últimamente noto mucha tensión en el pecho y en los hombros incluso cuando no me está dando un ataque, como si el cuerpo estuviera siempre en alerta.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"tensión muscular persistente\",\n      \"evidencia\": \"Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y últimamente noto mucha tensión en el pecho y en los hombros incluso cuando no me está dando un ataque, como si el cuerpo estuviera siempre en alerta.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de pánico\",\n  \"indicator_key\": \"taquicardia\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "taquicardia recurrente",
+            "evidencia": "Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y últimamente noto mucha tensión en el pecho y en los hombros incluso cuando no me está dando un ataque, como si el cuerpo estuviera siempre en alerta.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "tensión muscular persistente",
+            "evidencia": "Sigo teniendo esa sensación de taquicardia fuerte casi cada semana, y últimamente noto mucha tensión en el pecho y en los hombros incluso cuando no me está dando un ataque, como si el cuerpo estuviera siempre en alerta.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de pánico",
+        "indicator_key": "taquicardia"
+      },
+      "capa2_cie11": {
+        "codigo": "6B01",
+        "titulo_oficial": "Trastorno de pánico",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1310156980"
+      }
+    }
+  ]
+}

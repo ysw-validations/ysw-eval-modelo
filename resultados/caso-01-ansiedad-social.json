@@ -1,0 +1,57 @@
+{
+  "caso": "caso-01-ansiedad-social",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Desde hace meses me cuesta mucho hablar en las reuniones del trabajo.\nAntes de entrar ya noto que el corazón me va muy rápido, se me tensan los\nhombros y el cuello. Sé que es irracional, pero todo el rato pienso que\ntodos están analizando cada palabra que digo, que van a notar que tiemblo\no que me quedo en blanco. La semana pasada inventé una excusa para no\npresentar yo la propuesta y que la presentara un compañero. Cada vez evito\nmás cosas: ya no voy a comer con el equipo, prefiero comer solo en mi mesa.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"evitación social marcada\",\n      \"evidencia\": \"Cada vez evito más cosas: ya no voy a comer con el equipo, prefiero comer solo en mi mesa.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"tensión muscular\",\n      \"evidencia\": \"Antes de entrar ya noto que el corazón me va muy rápido, se me tensan los hombros y el cuello.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de ansiedad social\",\n  \"indicator_key\": \"avoidance\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "evitación social marcada",
+            "evidencia": "Cada vez evito más cosas: ya no voy a comer con el equipo, prefiero comer solo en mi mesa.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "tensión muscular",
+            "evidencia": "Antes de entrar ya noto que el corazón me va muy rápido, se me tensan los hombros y el cuello.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de ansiedad social",
+        "indicator_key": "avoidance"
+      },
+      "capa2_cie11": {
+        "codigo": "6B04",
+        "titulo_oficial": "Trastorno de ansiedad social",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1296715694"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Ha habido una reunión con un cliente importante y me ha costado muchísimo\nir. Antes de entrar me temblaban las manos y tenía el pecho muy apretado.\nDentro, en cuanto noté que alguien me miraba más de dos segundos, se me fue\nla cabeza pensando que iba a quedar como un inútil delante de todos. Al\nfinal apenas hablé, dejé que llevara la voz cantante mi compañero. Al\nsalir me sentí fatal, como si hubiera confirmado que no valgo para esto.\nSigo evitando comer con el equipo, y esta semana además evité ir al\ncumpleaños de una compañera por miedo a tener que hablar con gente nueva.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"falta de preparación para situaciones sociales\",\n      \"evidencia\": \"Ha habido una reunión con un cliente importante y me ha costado muchísimo ir.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"conductas de escape frecuentes\",\n      \"evidencia\": \"Sigo evitando comer con el equipo, y esta semana además evité ir al cumpleaños de una compañera por miedo a tener que hablar con gente nueva.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de ansiedad social\",\n  \"indicator_key\": \"fear_of_social_situation\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "falta de preparación para situaciones sociales",
+            "evidencia": "Ha habido una reunión con un cliente importante y me ha costado muchísimo ir.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "conductas de escape frecuentes",
+            "evidencia": "Sigo evitando comer con el equipo, y esta semana además evité ir al cumpleaños de una compañera por miedo a tener que hablar con gente nueva.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de ansiedad social",
+        "indicator_key": "fear_of_social_situation"
+      },
+      "capa2_cie11": {
+        "codigo": "6B04",
+        "titulo_oficial": "Trastorno de ansiedad social",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1296715694"
+      }
+    }
+  ]
+}

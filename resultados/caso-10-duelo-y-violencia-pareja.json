@@ -1,0 +1,61 @@
+{
+  "caso": "caso-10-duelo-y-violencia-pareja",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz.\nDurante años él controlaba con quién hablaba, qué ropa me ponía, decidía\ncasi todo por los dos. Hubo momentos de violencia directa que todavía me\ncuesta nombrar en voz alta. Ahora que no está, a veces lo echo de menos, lo\ncual me hace sentir fatal conmigo misma, como si eso significara que no\nfue tan grave. Sigo mirando por encima del hombro cuando salgo a la calle,\ncon miedo de encontrármelo.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"reacción de dependencia descontrolada\",\n      \"evidencia\": \"Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"dificultad para estar sola\",\n      \"evidencia\": \"Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático complejo\",\n  \"indicator_key\": \"dependency\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "reacción de dependencia descontrolada",
+            "evidencia": "Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "dificultad para estar sola",
+            "evidencia": "Llevo tres meses fuera de esa relación, pero no consigo sentirme en paz.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático complejo",
+        "indicator_key": "dependency"
+      },
+      "capa2_cie11": {
+        "codigo": "6B41",
+        "titulo_oficial": "Trastorno de estrés postraumático complejo"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Sigo con esa sensación de miedo cuando estoy fuera, aunque algo menos que\nal principio. Me cuesta confiar en gente nueva, doy por hecho que en\nalgún momento me van a intentar controlar igual. A veces me aíslo, prefiero\nquedarme en casa antes que arriesgarme a una relación nueva. Y sigo con\nese vacío de echar de menos lo bueno que también hubo, mezclado con la\nrabia de todo lo malo — es un duelo muy raro de hacer.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"miedo persistente\",\n      \"evidencia\": \"Sigo con esa sensación de miedo cuando estoy fuera, aunque algo menos que al principio.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"desconfianza relacional\",\n      \"evidencia\": \"Me cuesta confiar en gente nueva, doy por hecho que en algún momento me van a intentar controlar igual.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"aislamiento social\",\n      \"evidencia\": \"A veces me aíslo, prefiero quedarme en casa antes que arriesgarme a una relación nueva.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático\",\n  \"indicator_key\": \"miedo\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "miedo persistente",
+            "evidencia": "Sigo con esa sensación de miedo cuando estoy fuera, aunque algo menos que al principio.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "desconfianza relacional",
+            "evidencia": "Me cuesta confiar en gente nueva, doy por hecho que en algún momento me van a intentar controlar igual.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "aislamiento social",
+            "evidencia": "A veces me aíslo, prefiero quedarme en casa antes que arriesgarme a una relación nueva.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático",
+        "indicator_key": "miedo"
+      },
+      "capa2_cie11": {
+        "codigo": "6B40",
+        "titulo_oficial": "Trastorno de estrés postraumático",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#207068293"
+      }
+    }
+  ]
+}

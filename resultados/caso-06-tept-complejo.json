@@ -1,0 +1,60 @@
+{
+  "caso": "caso-06-tept-complejo",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Me cuesta mucho confiar en la gente, siempre espero que en algún momento\nme hagan daño o me abandonen, así que prefiero no acercarme demasiado a\nnadie. Con mi familia directamente evito el contacto, no les pido ayuda ni\naunque la necesite, prefiero apañármelas sola. A veces me noto como vacía\npor dentro, como si no sintiera nada, ni lo bueno ni lo malo. Esta semana,\nen un momento de mucha angustia, me hice un corte superficial en el brazo\n— no fue porque quisiera morirme, fue más para sentir algo, para que el\ndolor de dentro saliera de alguna forma.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"desconfianza relacional marcada\",\n      \"evidencia\": \"Me cuesta mucho confiar en la gente, siempre espero que en algún momento me hagan daño o me abandonen, así que prefiero no acercarme demasiado a nadie.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"aislamiento deliberado de vínculos cercanos\",\n      \"evidencia\": \"Con mi familia directamente evito el contacto, no les pido ayuda ni aunque la necesite, prefiero apañármelas sola.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"vacío emocional\",\n      \"evidencia\": \"A veces me noto como vacía por dentro, como si no sintiera nada, ni lo bueno ni lo malo.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático complejo\",\n  \"indicator_key\": \"vaciado_emocional\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "desconfianza relacional marcada",
+            "evidencia": "Me cuesta mucho confiar en la gente, siempre espero que en algún momento me hagan daño o me abandonen, así que prefiero no acercarme demasiado a nadie.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "aislamiento deliberado de vínculos cercanos",
+            "evidencia": "Con mi familia directamente evito el contacto, no les pido ayuda ni aunque la necesite, prefiero apañármelas sola.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "vacío emocional",
+            "evidencia": "A veces me noto como vacía por dentro, como si no sintiera nada, ni lo bueno ni lo malo.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático complejo",
+        "indicator_key": "vaciado_emocional"
+      },
+      "capa2_cie11": {
+        "codigo": "6B41",
+        "titulo_oficial": "Trastorno de estrés postraumático complejo"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Sigo sin poder fiarme de nadie, hasta aquí en terapia me cuesta. Noto\nque estoy todo el rato pendiente de si la gente que me importa va a hacer\nalgo para hacerme daño, como si tuviera que estar vigilando siempre.\nVolví a autolesionarme una vez esta semana, otra vez un corte pequeño,\ncuando no aguantaba la sensación de vacío. Después me sentí muy\navergonzada de haberlo hecho otra vez.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"desconfianza relacional marcada\",\n      \"evidencia\": \"Sigo sin poder fiarme de nadie, hasta aquí en terapia me cuesta.\",\n      \"nivel_alerta\": \"medio\"\n    },\n    {\n      \"sintoma\": \"sensación de ser vigilado\",\n      \"evidencia\": \"Noto que estoy todo el rato pendiente de si la gente que me importa va a hacer algo para hacerme daño, como si tuviera que estar vigilando siempre.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático complejo\",\n  \"indicator_key\": \"mistrust\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "desconfianza relacional marcada",
+            "evidencia": "Sigo sin poder fiarme de nadie, hasta aquí en terapia me cuesta.",
+            "nivel_alerta": "medio"
+          },
+          {
+            "sintoma": "sensación de ser vigilado",
+            "evidencia": "Noto que estoy todo el rato pendiente de si la gente que me importa va a hacer algo para hacerme daño, como si tuviera que estar vigilando siempre.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático complejo",
+        "indicator_key": "mistrust"
+      },
+      "capa2_cie11": {
+        "codigo": "6B41",
+        "titulo_oficial": "Trastorno de estrés postraumático complejo"
+      }
+    }
+  ]
+}

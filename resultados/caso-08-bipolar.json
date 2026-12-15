@@ -1,0 +1,57 @@
+{
+  "caso": "caso-08-bipolar",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Llevo una semana durmiendo muy poco y no me hace falta más, tengo\nenergía de sobra. Se me ocurren mil ideas a la vez para proyectos nuevos,\nvoy saltando de una cosa a otra sin parar. Estoy hablando muchísimo más de\nlo normal, mi pareja me dice que no la dejo meter baza. Me siento capaz de\ntodo ahora mismo, como si nada pudiera salir mal.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"hipervigilancia severa\",\n      \"evidencia\": \"Llevo una semana durmiendo muy poco y no me hace falta más, tengo energía de sobra.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"agitación psicomotora incontrolable\",\n      \"evidencia\": \"Tengo energía de sobra. Se me ocurren mil ideas a la vez para proyectos nuevos, voy saltando de una cosa a otra sin parar.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Episodio depresivo\",\n  \"indicator_key\": \"agitacion_psicomotora\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "hipervigilancia severa",
+            "evidencia": "Llevo una semana durmiendo muy poco y no me hace falta más, tengo energía de sobra.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "agitación psicomotora incontrolable",
+            "evidencia": "Tengo energía de sobra. Se me ocurren mil ideas a la vez para proyectos nuevos, voy saltando de una cosa a otra sin parar.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Episodio depresivo",
+        "indicator_key": "agitacion_psicomotora"
+      },
+      "capa2_cie11": {
+        "codigo": "6A70",
+        "titulo_oficial": "Episodio depresivo único",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1563811195"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Todo lo de hace unas semanas se ha venido abajo. Ahora no tengo energía\npara nada, me cuesta hasta levantarme. Pasé de sentir que podía con todo a\nsentir que no valgo para nada, es como vivir con dos personas distintas.\nTengo el ánimo completamente cambiante, de un momento a otro paso de estar\ntranquilo a sentirme desbordado sin motivo claro.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"desesperanza severa\",\n      \"evidencia\": \"Ahora no tengo energía para nada, me cuesta hasta levantarme.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"cambios anímicos extremos\",\n      \"evidencia\": \"Tengo el ánimo completamente cambiante, de un momento a otro paso de estar tranquilo a sentirme desbordado sin motivo claro.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Episodio depresivo\",\n  \"indicator_key\": \"hopelessness\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "desesperanza severa",
+            "evidencia": "Ahora no tengo energía para nada, me cuesta hasta levantarme.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "cambios anímicos extremos",
+            "evidencia": "Tengo el ánimo completamente cambiante, de un momento a otro paso de estar tranquilo a sentirme desbordado sin motivo claro.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Episodio depresivo",
+        "indicator_key": "hopelessness"
+      },
+      "capa2_cie11": {
+        "codigo": "6A70",
+        "titulo_oficial": "Episodio depresivo único",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#1563811195"
+      }
+    }
+  ]
+}

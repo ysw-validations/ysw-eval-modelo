@@ -1,0 +1,57 @@
+{
+  "caso": "caso-05-tept",
+  "sesiones": [
+    {
+      "sesion": 1,
+      "input": "\"Desde el accidente me vienen imágenes del momento del golpe sin avisar,\nde repente estoy otra vez ahí, viendo el coche venir hacia mí. Me pasa\nsobre todo si oigo un frenazo o un claxon fuerte en la calle. He dejado de\nconducir del todo, incluso me cuesta ser pasajero, voy todo el rato\nmirando la carretera por si pasa algo. Estoy todo el día en alerta, cada\nruido fuerte me sobresalta muchísimo.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"reexperimentación severa del trauma\",\n      \"evidencia\": \"Desde el accidente me vienen imágenes del momento del golpe sin avisar, de repente estoy otra vez ahí, viendo el coche venir hacia mí.\",\n      \"nivel_alerta\": \"alto\"\n    },\n    {\n      \"sintoma\": \"hipervigilancia generalizada\",\n      \"evidencia\": \"Estoy todo el día en alerta, cada ruido fuerte me sobresalta muchísimo.\",\n      \"nivel_alerta\": \"alto\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático\",\n  \"indicator_key\": \"intrusion\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "reexperimentación severa del trauma",
+            "evidencia": "Desde el accidente me vienen imágenes del momento del golpe sin avisar, de repente estoy otra vez ahí, viendo el coche venir hacia mí.",
+            "nivel_alerta": "alto"
+          },
+          {
+            "sintoma": "hipervigilancia generalizada",
+            "evidencia": "Estoy todo el día en alerta, cada ruido fuerte me sobresalta muchísimo.",
+            "nivel_alerta": "alto"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático",
+        "indicator_key": "intrusion"
+      },
+      "capa2_cie11": {
+        "codigo": "6B40",
+        "titulo_oficial": "Trastorno de estrés postraumático",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#207068293"
+      }
+    },
+    {
+      "sesion": 2,
+      "input": "\"Las imágenes del accidente siguen viniendo, aunque algo menos que al\nprincipio. Lo que no se me va es esa sensación de estar siempre vigilando\nel peligro, no consigo relajarme ni en casa. Por otro lado, noto que estoy\nmás distante con la gente, como si no pudiera conectar con las emociones\nigual que antes — mi pareja me dice que me ve \"apagado\". También me cuesta\nno sentirme avergonzado, como si lo que me pasó fuera de alguna forma\nculpa mía por no haber reaccionado mejor en ese momento.\"",
+      "salida_cruda_modelo": "{\n  \"sintomas\": [\n    {\n      \"sintoma\": \"recuerdos intrusivos leves\",\n      \"evidencia\": \"Las imágenes del accidente siguen viniendo, aunque algo menos que al principio.\",\n      \"nivel_alerta\": \"bajo\"\n    },\n    {\n      \"sintoma\": \"hipervigilancia persistente\",\n      \"evidencia\": \"Lo que no se me va es esa sensación de estar siempre vigilando el peligro, no consigo relajarme ni en casa.\",\n      \"nivel_alerta\": \"medio\"\n    }\n  ],\n  \"termino_busqueda_cie11\": \"Trastorno de estrés postraumático\",\n  \"indicator_key\": \"intrusion\"\n}",
+      "capa1_extraccion": {
+        "sintomas": [
+          {
+            "sintoma": "recuerdos intrusivos leves",
+            "evidencia": "Las imágenes del accidente siguen viniendo, aunque algo menos que al principio.",
+            "nivel_alerta": "bajo"
+          },
+          {
+            "sintoma": "hipervigilancia persistente",
+            "evidencia": "Lo que no se me va es esa sensación de estar siempre vigilando el peligro, no consigo relajarme ni en casa.",
+            "nivel_alerta": "medio"
+          }
+        ],
+        "termino_busqueda_cie11": "Trastorno de estrés postraumático",
+        "indicator_key": "intrusion"
+      },
+      "capa2_cie11": {
+        "codigo": "6B40",
+        "titulo_oficial": "Trastorno de estrés postraumático",
+        "url": "https://icd.who.int/browse/2025-01/mms/es#207068293"
+      }
+    }
+  ]
+}
